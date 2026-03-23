@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopZone</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#eaeaea;
+}
+
+/* Navbar */
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#131921;
+  color:white;
+  padding:15px 30px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:#ff9900;
+}
+
+.logo span{
+  color:white;
+}
+
+.search{
+  flex:1;
+  margin:0 20px;
+  display:flex;
+}
+
+.search input{
+  width:100%;
+  padding:10px;
+  border:none;
+  outline:none;
+}
+
+.search button{
+  background:#febd69;
+  border:none;
+  padding:10px 15px;
+  cursor:pointer;
+}
+
+.cart{
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* Hero */
+.hero{
+  background: linear-gradient(135deg, #ff9900, #ffcc66);
+  height:200px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:white;
+  font-weight:bold;
+}
+
+/* Products */
+.products{
+  padding:30px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:15px;
+}
+
+.card h3{
+  margin-bottom:10px;
+}
+
+.price{
+  color:#b12704;
+  font-weight:bold;
+}
+
+.btn{
+  margin-top:10px;
+  padding:10px;
+  width:100%;
+  border:none;
+  background:#ff9900;
+  color:white;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.btn:hover{
+  background:#e68a00;
+}
+
+/* Cart Box */
+.cart-box{
+  position:fixed;
+  right:20px;
+  top:80px;
+  background:white;
+  width:300px;
+  max-height:400px;
+  overflow:auto;
+  border-radius:10px;
+  padding:15px;
+  display:none;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+  animation:fade 0.4s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(-10px);}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="logo">Shop<span>Zone</span></div>
+
+  <div class="search">
+    <input type="text" placeholder="Search your products...">
+    <button>🔍</button>
+  </div>
+
+  <div class="cart" onclick="toggleCart()">
+    🛒 (<span id="count">0</span>)
+  </div>
+</div>
+
+<div class="hero">
+  Mega Deals Day 🔥
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="cart-box" id="cartBox">
+  <h3>Your Cart</h3>
+  <ul id="cartItems"></ul>
+</div>
+
+<script>
+const products = [
+  {name:"Wireless Headphones", price:1499, img:"https://picsum.photos/300?1"},
+  {name:"Smart Watch", price:2499, img:"https://picsum.photos/300?2"},
+  {name:"Running Shoes", price:1999, img:"https://picsum.photos/300?3"},
+  {name:"Laptop Bag", price:899, img:"https://picsum.photos/300?4"},
+  {name:"Bluetooth Speaker", price:1299, img:"https://picsum.photos/300?5"},
+  {name:"Gaming Mouse", price:799, img:"https://picsum.photos/300?6"}
+];
+
+let cart = [];
+
+function loadProducts(){
+  const container = document.getElementById("products");
+  products.forEach((p,i)=>{
+    container.innerHTML += `
+    <div class="card">
+      <img src="${p.img}">
+      <div class="card-content">
+        <h3>${p.name}</h3>
+        <p class="price">₹${p.price}</p>
+        <button class="btn" onclick="addToCart(${i})">Add to Cart</button>
+      </div>
+    </div>
+    `;
+  });
+}
+
+function addToCart(i){
+  cart.push(products[i]);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("count").innerText = cart.length;
+  const list = document.getElementById("cartItems");
+  list.innerHTML="";
+  cart.forEach(item=>{
+    list.innerHTML += `<li>${item.name} - ₹${item.price}</li>`;
+  });
+}
+
+function toggleCart(){
+  const box = document.getElementById("cartBox");
+  box.style.display = box.style.display==="block"?"none":"block";
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>
